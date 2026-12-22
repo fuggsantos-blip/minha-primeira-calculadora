@@ -1,6 +1,6 @@
 import unittest
 
-from calculadora import calcular
+from calculadora import Historico, calcular
 
 
 class TestCalculadora(unittest.TestCase):
@@ -33,6 +33,33 @@ class TestCalculadora(unittest.TestCase):
         for texto in ["2 +", "abc", "", "__import__('os')", "2 ** 99999"]:
             with self.assertRaises(ValueError):
                 calcular(texto)
+
+
+class TestHistorico(unittest.TestCase):
+    def test_adicionar_e_listar(self):
+        h = Historico()
+        h.adicionar("1 + 1", 2)
+        h.adicionar(" 2 * 3 ", 6)
+        self.assertEqual(h.listar(), [("1 + 1", 2), ("2 * 3", 6)])
+        self.assertEqual(len(h), 2)
+
+    def test_limite_descarta_os_mais_antigos(self):
+        h = Historico(limite=2)
+        for i in range(3):
+            h.adicionar(f"{i} + 0", i)
+        self.assertEqual(h.listar(), [("1 + 0", 1), ("2 + 0", 2)])
+
+    def test_limpar(self):
+        h = Historico()
+        h.adicionar("1 + 1", 2)
+        h.limpar()
+        self.assertEqual(h.listar(), [])
+
+    def test_listar_devolve_copia(self):
+        h = Historico()
+        h.adicionar("1 + 1", 2)
+        h.listar().clear()
+        self.assertEqual(len(h), 1)
 
 
 if __name__ == "__main__":

@@ -59,13 +59,50 @@ def calcular(expressao: str):
     return resultado
 
 
+class Historico:
+    """Guarda os últimos cálculos feitos (mais antigos primeiro)."""
+
+    def __init__(self, limite: int = 50):
+        self.limite = limite
+        self._itens = []
+
+    def adicionar(self, expressao: str, resultado) -> None:
+        self._itens.append((expressao.strip(), resultado))
+        if len(self._itens) > self.limite:
+            self._itens.pop(0)
+
+    def listar(self) -> list:
+        return list(self._itens)
+
+    def limpar(self) -> None:
+        self._itens.clear()
+
+    def __len__(self) -> int:
+        return len(self._itens)
+
+
 if __name__ == "__main__":
-    print("Calculadora (digite 'sair' para encerrar)")
+    print("Calculadora - comandos: historico, limpar, sair")
+    historico = Historico()
     while True:
         entrada = input("> ")
-        if entrada.strip().lower() == "sair":
+        comando = entrada.strip().lower()
+        if comando == "sair":
             break
+        if comando == "historico":
+            if not len(historico):
+                print("Histórico vazio")
+            for expressao, resultado in historico.listar():
+                print(f"{expressao} = {resultado}")
+            continue
+        if comando == "limpar":
+            historico.limpar()
+            print("Histórico apagado")
+            continue
         try:
-            print(calcular(entrada))
+            resultado = calcular(entrada)
         except ValueError as erro:
             print(f"Erro: {erro}")
+        else:
+            historico.adicionar(entrada, resultado)
+            print(resultado)

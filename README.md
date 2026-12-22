@@ -22,6 +22,7 @@ No Linux, se faltar o tkinter: `sudo apt install python3-tk`.
 - Soma, subtração, multiplicação, divisão, potência (`^`), módulo (`%`) e divisão inteira (`//`)
 - Parênteses e precedência de operadores
 - Vírgula ou ponto como separador decimal
+- Histórico dos cálculos da sessão (até 50): na janela, dê dois cliques em um item para reutilizar a expressão; no terminal, digite `historico` (e `limpar` para apagar)
 - Atalhos: `Enter` calcula, `Esc` limpa
 - Mensagens de erro claras (divisão por zero, expressão inválida)
 
@@ -35,12 +36,11 @@ python -m unittest -v
 
 | Arquivo | Função |
 | --- | --- |
-| `calculadora.py` | Lógica de cálculo e modo terminal |
+| `calculadora.py` | Lógica de cálculo, histórico e modo terminal |
 | `gui.py` | Interface gráfica |
 | `test_calculadora.py` | Testes automatizados |
 
 ## Ideias para evoluir
 
-- Histórico de cálculos
 - Funções científicas (raiz, seno, log)
 - Tema claro/escuro
